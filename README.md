@@ -10,7 +10,7 @@ This is my first finance and quantum project, so I'm learning as I build it.
 - [x] Download and clean stock price data
 - [x] Calculate returns, expected returns and the covariance matrix
 - [x] Correlation heatmap
-- [ ] Classical portfolio optimizer
+- [x] Classical portfolio optimizer
 - [ ] Quantum version (Qiskit, simulator)
 - [ ] Comparison of the two
 - [ ] Final write-up of results
@@ -43,6 +43,31 @@ Data: daily closing prices from 29 Nov 2024 to 27 Nov 2026 (494 trading days), d
 - IDBI is the most volatile of the five, with daily swings of up to around 15%. NESTLE is the the least volatile of all.
 - The most correlated pair I found was IDBI and IOC. The least correlated pair was NESTLEIND and WIPRO. I analysed this using the heatmap i generated.
 
+## Classical optimizer
+
+I solved the portfolio problem two ways:
+
+1. **Random search:** I generated 10,000 random weight combinations and scored each one for return and risk.
+2. **scipy optimization:** I used `scipy.optimize.minimize` (SLSQP) to find the exact best weights.
+
+I looked for two portfolios:
+- **Minimum risk:** the lowest-volatility mix of the five stocks
+- **Maximum Sharpe ratio:** the best return per unit of risk (risk-free rate assumed at 6%)
+
+### Results
+
+| Stock | Min risk | Max Sharpe |
+|---|---|---|
+| IDBI.NS | 0.004 | 0.000 |
+| IOC.NS | 0.161 | 0.000 |
+| MARUTI.NS | 0.227 | 0.632 |
+| NESTLEIND.NS | 0.359 | 0.368 |
+| WIPRO.NS | 0.249 | 0.000 |
+
+| | Return | Risk | Sharpe |
+|---|---|---|---|
+| Min risk | 0.06 | 0.1529 | -0.0 |
+| Max Sharpe | 0.1416  | 0.189 | 0.432 |
 
 ## Tools
 
@@ -67,5 +92,3 @@ I expect the classical method to win at this size. The point of the project is t
 
 ```
 pip install yfinance pandas numpy matplotlib
-```
-Then open `01_data_and_returns.ipynb` and run the cells in order.
