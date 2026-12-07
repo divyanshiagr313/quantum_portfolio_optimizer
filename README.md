@@ -26,6 +26,7 @@ I expect the classical method to win at this size. The point of the project is t
 I picked five Indian companies (NSE) from different sectors, so there's actual diversification to find:
 
 | Company | Ticker | Sector |
+|---|---|---|
 | IDBI Bank | IDBI.NS | Banking |
 | Wipro | WIPRO.NS | IT |
 | Nestle India | NESTLEIND.NS | FMCG |
@@ -120,4 +121,4 @@ Python, pandas, numpy, matplotlib, yfinance, Qiskit, time, itertools
 pip install yfinance pandas numpy matplotlib scipy qiskit qiskit-aer qiskit-algorithms qiskit-optimization
 ```
 
-Run the notebooks in order: `01`, then `02` (which saves `mu.npy` and `sigma.npy`), then `03`. I used Python 3.14 with Qiskit 2.6.2, qiskit-algorithms 0.4.0 and qiskit-optimization 0.7.0. Qiskit's imports change a lot between versions, so other versions may need small changes.
+Run the notebooks in order: `01`, then `02` (which saves `mu.npy` and `sigma.npy`), then `03`. I used Python 3.14 with Qiskit 2.6.2, qiskit-algorithms 0.4.0 and qiskit-optimization 0.7.0. 
